@@ -45,12 +45,22 @@ html:not(.wheelmode) #wheel{display:none}html.wheelmode #stick{display:none}
 #trk{position:fixed;top:calc(46px + env(safe-area-inset-top,0px));left:12px;color:#fff;font:14px system-ui,sans-serif;text-shadow:0 1px 3px #000a}
 #trk i{display:block;width:130px;height:7px;margin-top:3px;border-radius:4px;background:#0007;overflow:hidden}#trk b{display:block;height:100%;width:0;background:#e5533d}
 #msg span{font-size:18px}
+#msg #mst{font-size:46px;line-height:1.15;letter-spacing:6px;color:#ffc933;text-shadow:0 2px 10px #000a}#msg #mst i{font-style:normal}#msg #mst i.off{color:#fff;opacity:.3}
+#msg button.go{background:#1fa34a;color:#fff;border:1px solid #2fd16a}
+#play{display:block;width:100%;margin:0 0 12px;padding:15px;font-size:21px;font-weight:700;border-radius:14px;background:#1fa34a;color:#fff;border:1px solid #2fd16a;box-shadow:0 2px 12px #1fa34a66}
+#lv button small{display:block;clear:both;margin-top:4px;font-size:14px;color:#ffc933;letter-spacing:2px}#lv button small em{font-style:normal;color:#9aa4b2;letter-spacing:0;margin-right:6px;font-size:13px}
+#lv .lvr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#1b212a;border:1px solid #2f3846;text-align:left}#lv .lvr.lock{opacity:.5}#lv .li{flex:1;min-width:0;font-size:16px}#lv .li span{margin-left:8px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}#lv .li small{display:block;margin-top:4px;font-size:14px;color:#ffc933;letter-spacing:2px}#lv .li small em{font-style:normal;color:#9aa4b2;letter-spacing:0;margin-right:6px;font-size:13px}#lv .li small.hint{color:#9aa4b2;letter-spacing:0;font-size:13px}
+#menu #lv button.lp{flex:none;padding:11px 16px;font-size:17px;font-weight:700;border-radius:12px;background:#1fa34a;color:#fff;border:1px solid #2fd16a;box-shadow:0 2px 10px #1fa34a55;text-align:center}#lv .lk{flex:none;font-size:22px}
+#menu #rpath button{background:#1fa34a;color:#fff;border:1px solid #2fd16a;font-weight:700;box-shadow:0 2px 10px #1fa34a55}
+#menu #pstat #pclose{background:#d33a2f;border:1px solid #f0584d;color:#fff;font-weight:700}
+#pstat{display:none;margin:0 0 10px;color:#9aa4b2}#pstat b{color:#fff}#menu #pstat button{margin-left:6px;padding:5px 12px;font-size:14px;border-radius:10px;background:#1b212a;color:#fff;border:1px solid #2f3846}
+#pspd .pg,#rspd .pg{display:grid;grid-template-columns:1fr 1fr;gap:8px}#menu #pspd .pg button,#menu #rspd .pg button{padding:15px;font-size:19px;font-weight:700;border-radius:14px;background:#1fa34a;color:#fff;border:1px solid #2fd16a;box-shadow:0 2px 10px #1fa34a55;text-align:center}#menu #pspd #pback,#menu #rspd #rclose{margin-top:10px;background:#d33a2f;border:1px solid #f0584d;color:#fff;font-size:15px;font-weight:700;padding:8px 18px;border-radius:10px}
 #menu{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#0b0d10;z-index:20;color:#fff;font-family:system-ui,sans-serif}
 #menu .card{width:min(92vw,420px);max-height:92vh;overflow:auto;text-align:center}
 #menu h2{margin:0 0 4px;font-size:26px}#menu p{margin:0 0 14px;color:#9aa4b2}
 #lv{display:flex;flex-direction:column;gap:8px}
 #lv button,#menu .rnd button{padding:12px;font-size:16px;border-radius:12px;background:#1b212a;color:#fff;border:1px solid #2f3846;text-align:left}
-#lv button span{float:right;color:#e9b21a;letter-spacing:2px}
+#lv button span{float:right;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid currentColor}
 #menu .rnd{margin-top:14px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}#menu .rnd button{text-align:center}
 #drv{grid-area:drv;justify-self:center;align-self:end;width:92px;height:92px;border-radius:22px;padding:0;font:700 40px/1 system-ui,sans-serif;background:#161a20e6;color:#8a94a3;border:2px solid #2a313b;touch-action:none}
 #drv small{display:block;font-size:11px;font-weight:600;margin-top:3px;color:#8a94a3}
@@ -71,7 +81,7 @@ html:not(.wheelmode) #wheel{display:none}html.wheelmode #stick{display:none}
 <canvas id="c"></canvas>
 <div id="hud">0 <small>km/h</small></div><div id="trk"><span id="tt"></span><i><b id="db"></b></i></div>
 <div class="top"><button id="mute" aria-label="Toggle sound">🔊</button><button id="aib">&#129489; You</button><button id="aisb">AI: Slow</button><button id="stb">Steer: Stick</button><button id="view">View: Chase</button><button id="rst">Reset</button><button id="mnu">Menu</button></div>
-<div id="menu"><div class="card"><h2>🛻 Bronco Drive</h2><p>Pick a level, or drive a random path.</p><div id="lv"></div><div class="rnd">Random path: <button data-s="R1">Easy</button><button data-s="R2">Medium</button><button data-s="R3">Hard</button></div>
+<div id="menu"><div class="card"><h2>🛻 Bronco Drive</h2><p>Press Play, choose the AI speed, then race up the levels: win a star to unlock the next one.</p><button id="play">&#9654; Play Campaign</button><div id="pspd" style="display:none;margin:0 0 12px"><div style="color:#9aa4b2;margin-bottom:8px">Race four AI trucks – choose their speed</div><div class="pg"><button data-q="0">&#9654; Slow</button><button data-q="1">&#9654; Medium</button><button data-q="2">&#9654; Fast</button><button data-q="3">&#9654; Turbo</button></div><button id="pback">&#10005; Close</button></div><div id="pstat">AI speed: <b id="pstn"></b><button id="pchg">Change</button><button id="pclose">&#10005; Close</button></div><div id="lv"></div><div class="rnd" id="rpath">Random path: <button data-s="R1">&#9654; Easy</button><button data-s="R2">&#9654; Medium</button><button data-s="R3">&#9654; Hard</button></div><div id="rspd" style="display:none;margin-top:14px"><div id="rsl" style="color:#9aa4b2;margin-bottom:8px"></div><div class="pg"><button data-q="0">&#9654; Slow</button><button data-q="1">&#9654; Medium</button><button data-q="2">&#9654; Fast</button><button data-q="3">&#9654; Turbo</button></div><button id="rclose">&#10005; Close</button></div>
 <div class="rnd" id="aim">Driver: <button data-a="">&#129489; You</button><button data-a="auto">&#129302; Auto</button></div>
 <div class="rnd" id="aio">Race vs AI: <button data-o="">Off</button><button data-o="1">1</button><button data-o="2">2</button><button data-o="3">3</button><button data-o="4">4</button></div>
 <div class="rnd" id="acol">Car collisions (2 players, AI race): <button data-c="0">Off</button><button data-c="1">On</button></div>
@@ -79,14 +89,13 @@ html:not(.wheelmode) #wheel{display:none}html.wheelmode #stick{display:none}
 <div class="rnd" id="avb">Vibration: <button data-v="1">On</button><button data-v="0">Off</button></div>
 <div class="rnd" id="agr">Wheel grip: <input type="range" id="grp" min="50" max="150" step="5" value="100" aria-label="Wheel grip"> <span id="grv">100%</span></div>
 <div class="rnd" id="apw">Engine power: <input type="range" id="pwr" min="50" max="150" step="5" value="100" aria-label="Engine power"> <span id="pwv">100%</span></div>
-<div class="rnd" id="aip">AI speed: <button data-p="0">Slow</button><button data-p="1">Medium</button><button data-p="2">Fast</button><button data-p="3">Turbo</button></div>
 <div class="rnd"><button id="ctb">📱 Phone controller</button></div>
 <div id="ctp" style="display:none;margin-top:10px;text-align:left"><div style="color:#9aa4b2;font-size:13px;margin-bottom:6px">Needs internet. Type a room name and tap Open, then open the controller page on your phone and enter the same name.</div><input id="ctn" placeholder="room name" autocapitalize="off"> <button id="cto">Open</button><p id="ctt" style="margin:8px 0 2px"></p><p id="ctu" style="margin:0;font-size:13px;word-break:break-all;color:#4cc3ff"></p></div>
 <div class="rnd"><button id="mp2">👥 Two players (WiFi)</button></div>
 <div id="mpp" style="display:none;margin-top:10px;text-align:left"><div id="mpa"><select id="mpl"><option value="L1">1 · Sunny Meadow</option><option value="L2">2 · Rolling Hills</option><option value="L3">3 · Ridge Trail</option><option value="L4">4 · Rocky Climb</option><option value="L5">5 · Mountain Pass</option><option value="R2">Random path</option></select>
 <div style="margin:10px 0 2px;color:#9aa4b2;font-size:13px">Needs internet: pick a track, type the same room name on both phones, then one taps Host room and the other Join room.</div><input id="mpn" placeholder="room name" autocapitalize="off"> <button id="mpqh">Host room</button> <button id="mpqj">Join room</button></div>
 <div id="mpb" style="display:none"><p id="mpt"></p></div></div></div></div>
-<canvas id="mmap" width="280" height="280" style="position:fixed;left:10px;top:calc(96px + env(safe-area-inset-top,0px));width:130px;height:130px;background:#00000022;border-radius:12px;pointer-events:none;display:none"></canvas><div id="cli"></div><div id="aic"></div><div id="oac"></div><div id="tilt"><i></i></div><div id="msg" style="display:none"><b id="mt"></b><br><span id="ms"></span><br><button id="mb"></button> <button id="mn">New track</button></div>
+<canvas id="mmap" width="280" height="280" style="position:fixed;left:10px;top:calc(96px + env(safe-area-inset-top,0px));width:130px;height:130px;background:#00000022;border-radius:12px;pointer-events:none;display:none"></canvas><div id="cli"></div><div id="aic"></div><div id="oac"></div><div id="tilt"><i></i></div><div id="msg" style="display:none"><b id="mt"></b><div id="mst"></div><span id="ms"></span><br><button id="mb"></button> <button id="mn">New track</button></div>
 <div id="bar"><div id="dash"><canvas id="dGS" width="240" height="240"></canvas><div id="mid"><div id="gear">D1</div><div id="sel"></div></div><canvas id="dGR" width="240" height="240"></canvas></div><div id="wheel" role="slider" aria-label="Steering wheel"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#ffffff44"/><g stroke="#1c1c20" stroke-linecap="round"><circle cx="50" cy="50" r="41" fill="none" stroke-width="9"/><line x1="9" y1="50" x2="91" y2="50" stroke-width="7"/><line x1="50" y1="50" x2="50" y2="91" stroke-width="7"/></g><circle cx="50" cy="50" r="13" fill="#2c2c32"/><rect x="46" y="5" width="8" height="9" rx="2" fill="#d1101c"/></svg></div>
 <div id="stick" role="slider" aria-label="Steering joystick" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><div id="stk"></div></div>
 <button id="drv" aria-label="Switch between drive and reverse"><span id="drvL">D</span><small>D ⇄ R</small></button>
@@ -98,20 +107,34 @@ html:not(.wheelmode) #wheel{display:none}html.wheelmode #stick{display:none}
 const SRC='<!doctype html>'+document.documentElement.outerHTML;
 const SEL0=window.__SEL!==undefined?window.__SEL:(/^(L[1-5]|R[1-3])$/.test(location.hash.slice(1))?location.hash.slice(1):null);
 let bdFrame=null;const menuEl0=document.getElementById('menu');
+let CAMPM=false,PST=0,RSEL=null,STARS={};try{STARS=JSON.parse(localStorage.getItem('bd-stars2')||'{}')||{}}catch(e){STARS={}} // CAMPM: Play campaign (level 1 first, 4 AI trucks, stars by finishing place); STARS: best stars per AI speed and level
 function bdAudio(){try{const A=window.AudioContext||window.webkitAudioContext;if(!window.__bdAC)window.__bdAC=new A();if(window.__bdOut)window.__bdOut.disconnect();window.__bdOut=window.__bdAC.createGain();window.__bdOut.connect(window.__bdAC.destination);window.__bdAC.resume().catch(()=>{})}catch(e){}}
-function bdLaunch(sel,seed,mp,col){bdAudio();if(bdFrame)bdFrame.remove();bdFrame=document.createElement('iframe');
+function bdLaunch(sel,seed,mp,col){const camp=CAMPM&&!mp&&/^L[1-5]$/.test(sel);bdAudio();if(bdFrame)bdFrame.remove();bdFrame=document.createElement('iframe');
  bdFrame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:30;background:#000';bdFrame.setAttribute('allow','autoplay');
  bdFrame.onload=()=>{try{bdFrame.contentWindow.focus()}catch(e){}};
- bdFrame.srcdoc=SRC.replace('<head>','<head><script>window.__SEL="'+sel+'";'+(seed!==undefined?'window.__SEED='+seed+';':'')+(mp?'window.__MP='+mp+';':'')+(AIM?'window.__AI="'+AIM+'";':'')+(DRVM?'window.__DRV="'+DRVM+'";':'')+'window.__GRIP='+GRIPV+';window.__PWR='+PWRV+';window.__VIB="'+VIBV+'";'+'window.__AIS='+AIP+';'+(AIO?'window.__AIO="'+AIO+'";':'')+((col===undefined?COL:col)?'window.__COL=1;':'')+'<\/script>');
+ bdFrame.srcdoc=SRC.replace('<head>','<head><script>window.__SEL="'+sel+'";'+(seed!==undefined?'window.__SEED='+seed+';':'')+(mp?'window.__MP='+mp+';':'')+(AIM?'window.__AI="'+AIM+'";':'')+(DRVM?'window.__DRV="'+DRVM+'";':'')+'window.__GRIP='+GRIPV+';window.__PWR='+PWRV+';window.__VIB="'+VIBV+'";'+'window.__AIS='+AIP+';'+(camp?'window.__AIO="4";window.__CAMP=1;window.__UNL='+unlCount()+';':(AIO?'window.__AIO="'+AIO+'";':''))+((col===undefined?COL:col)?'window.__COL=1;':'')+'<\/script>');
  document.body.appendChild(bdFrame);menuEl0.style.display='none'}
-addEventListener('message',e=>{const d=e.data;if(!d||!d.bd)return;
- if(d.bd==='go')bdLaunch(d.sel);else if(d.bd==='net'&&bdFrame&&e.source===bdFrame.contentWindow)mpFromGame(d.m);
+function addStars(r){if(!r)return;const k=(r.spd|0)+':L'+(r.lvl|0),n=Math.max(0,Math.min(3,r.stars|0));if(STARS[k]===undefined||n>STARS[k]){STARS[k]=n;try{localStorage.setItem('bd-stars2',JSON.stringify(STARS))}catch(x){}}}
+addEventListener('message',e=>{const d=e.data;if(!d||!d.bd)return;if(d.res&&bdFrame)addStars(d.res);
+ if(d.bd==='go'){if(!(CAMPM&&/^L[1-5]$/.test(d.sel)&&+d.sel[1]>unlCount()))bdLaunch(d.sel)}else if(d.bd==='stars'&&bdFrame)addStars(d);else if(d.bd==='net'&&bdFrame&&e.source===bdFrame.contentWindow)mpFromGame(d.m);
  else if(d.bd==='ctl'){if(CTP.conn&&CTP.conn.open&&bdFrame&&e.source===bdFrame.contentWindow)CTP.conn.send(JSON.stringify(d.m))}
- else if(d.bd==='menu'){if(MP.dc){send({t:'left'});mpClose()}mpReset();if(bdFrame){try{window.__bdOut&&window.__bdOut.disconnect()}catch(x){}bdFrame.remove();bdFrame=null;menuEl0.style.display='flex'}else{try{location.hash=''}catch(x){}location.reload()}}});
-if(SEL0===null){const lv=document.getElementById('lv');
- ['Sunny Meadow','Rolling Hills','Ridge Trail','Rocky Climb','Mountain Pass'].forEach((n,i)=>{const b=document.createElement('button');
-  b.innerHTML='<b>'+(i+1)+'</b> '+n+' <span>'+'\u2605'.repeat(i+1)+'\u2606'.repeat(4-i)+'</span>';b.onclick=()=>bdLaunch('L'+(i+1));lv.appendChild(b)});
- menuEl0.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>bdLaunch(b.dataset.s));menuEl0.style.display='flex'}
+ else if(d.bd==='menu'){CAMPM=false;if(MP.dc){send({t:'left'});mpClose()}mpReset();if(bdFrame){try{window.__bdOut&&window.__bdOut.disconnect()}catch(x){}bdFrame.remove();bdFrame=null;RSEL=null;if(PST===1)PST=0;lvDraw();menuEl0.style.display='flex'}else{try{location.hash=''}catch(x){}location.reload()}}});
+const SPN=['Slow','Medium','Fast','Turbo'],DIFN=['Very easy','Easy','Medium','Hard','Extreme'],DIFC=['#4cd37b','#9ad84c','#e9b21a','#f07a2a','#e5533d'];
+const LVN=['Sunny Meadow','Rolling Hills','Ridge Trail','Rocky Climb','Mountain Pass'];
+function unlCount(){let c=1;for(let sp=3;sp>=AIP;sp--){const carry=c;let n=1;while(n<5&&((STARS[sp+':L'+n]||0)>=1||n+1<=carry))n++;c=n}return c} // levels playable at the selected AI speed: a level is open if the level before it has a star at this speed, or if it was already open at a faster speed (unlocks carry down to slower speeds, and stars at this speed keep opening levels beyond the carried ones)
+function plShow(){const a=document.getElementById('play'),c=document.getElementById('pspd'),t=document.getElementById('pstat'),n=document.getElementById('pstn'),l=document.getElementById('lv'),rp=document.getElementById('rpath');if(!a)return;
+ const rs=RSEL!==null,rc=document.getElementById('rspd');l.style.display=PST===0?'none':'';rp.style.display=PST===0&&!rs?'':'none';a.style.display=PST===0&&!rs?'block':'none';rc.style.display=rs?'block':'none';if(rs)document.getElementById('rsl').textContent='Random path ('+({R1:'Easy',R2:'Medium',R3:'Hard'}[RSEL])+') \u2013 choose the AI speed';c.style.display=PST===1?'block':'none';t.style.display=PST===2?'block':'none';n.textContent=SPN[AIP]}
+function lvDraw(){const lv=document.getElementById('lv');if(!lv||SEL0!==null)return;lv.innerHTML='';const u=unlCount();
+ LVN.forEach((n,i)=>{const r=document.createElement('div'),g=STARS[AIP+':L'+(i+1)]||0,lock=PST===2&&i+1>u;r.className='lvr'+(lock?' lock':'');
+  r.innerHTML='<div class="li"><b>'+(i+1)+'</b> '+n+' <span style="color:'+DIFC[i]+'">'+DIFN[i]+'</span>'+(lock?'<small class="hint">Win a star on level '+i+' ('+SPN[AIP]+(AIP<3?' or faster':'')+') to unlock</small>':'<small><em>Best ('+SPN[AIP]+')</em>'+'\u2605'.repeat(g)+'\u2606'.repeat(3-g)+'</small>')+'</div>';
+  if(PST===2){if(lock){const k=document.createElement('div');k.className='lk';k.textContent='\u{1F512}';r.appendChild(k)}else{const b=document.createElement('button');b.className='lp';b.textContent='\u25B6 Play';b.onclick=()=>{CAMPM=true;bdLaunch('L'+(i+1))};r.appendChild(b)}}
+  lv.appendChild(r)});plShow()}
+if(SEL0===null){
+ menuEl0.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{CAMPM=false;if(!AIO&&AIM!=='auto'){bdLaunch(b.dataset.s);return} // no AI trucks and you drive yourself: AI speed is irrelevant, so start straight away
+  RSEL=b.dataset.s;plShow()});
+ document.querySelectorAll('#rspd .pg button').forEach(b=>b.onclick=()=>{AIP=+b.dataset.q;try{localStorage.setItem('bd-aip',AIP)}catch(e){}const sel=RSEL;RSEL=null;CAMPM=false;aipShow();bdLaunch(sel)});document.getElementById('rclose').onclick=()=>{RSEL=null;plShow()};
+ document.getElementById('play').onclick=()=>{PST=1;lvDraw()};document.getElementById('pback').onclick=()=>{PST=0;lvDraw()};document.getElementById('pchg').onclick=()=>{PST=1;lvDraw()};document.getElementById('pclose').onclick=()=>{PST=0;lvDraw()};
+ document.querySelectorAll('#pspd .pg button').forEach(b=>b.onclick=()=>{AIP=+b.dataset.q;try{localStorage.setItem('bd-aip',AIP)}catch(e){}PST=2;aipShow()});menuEl0.style.display='flex'}
 
 // ---- driver choice (You / Auto / Auto + Claude): remembered, passed to every level ----
 let AIM='';try{AIM=localStorage.getItem('bd-ai')||''}catch(e){}if(AIM==='claude')AIM='auto';
@@ -131,7 +154,7 @@ let PWRV=100;try{PWRV=+localStorage.getItem('bd-pow')||100}catch(e){}
 const pwr=document.getElementById('pwr'),pwv=document.getElementById('pwv');pwr.value=PWRV;pwv.textContent=PWRV+'%';
 pwr.oninput=()=>{PWRV=+pwr.value;pwv.textContent=PWRV+'%';try{localStorage.setItem('bd-pow',PWRV)}catch(e){}};
 let AIP=0;try{AIP=+localStorage.getItem('bd-aip')||0}catch(e){}
-function aipShow(){document.querySelectorAll('#aip button').forEach(b=>b.classList.toggle('on',+b.dataset.p===AIP))}
+function aipShow(){document.querySelectorAll('#aip button').forEach(b=>b.classList.toggle('on',+b.dataset.p===AIP));lvDraw()}
 document.querySelectorAll('#aip button').forEach(b=>b.onclick=()=>{AIP=+b.dataset.p;try{localStorage.setItem('bd-aip',AIP)}catch(e){}aipShow()});aipShow();
 // ---- Claude access lives in the launcher (top) page: the game iframe asks it by postMessage, so it works wherever the top page can reach Claude ----
 const CC={key:'',nf:0,noWC:0,noFetch:0,asked:0,err:''};
@@ -826,20 +849,29 @@ function gauge(cv,val,max,stp,div,label,txt,red){const c=cv.getContext('2d'),W=c
 const dGS=document.getElementById('dGS'),dGR=document.getElementById('dGR'),gearEl=document.getElementById('gear');
 function dashUpdate(sp){gauge(dGS,sp*3.6,280,20,1,'km/h',Math.round(sp*3.6));gauge(dGR,DR.w*9.549,8000,1000,1000,'x1000 rpm',Math.round(DR.w*9.549),6500);const sliding=sim.slip>.3;gearEl.textContent=(DR.sel==='D'?'D'+DR.gn:DR.sel)+(sliding?' ⚠':'');gearEl.style.color=sliding?'#ff6a3d':'#4cc3ff'}
 // ---- game: damage, progress, timer, finish / crash ----
-const G={state:'run',dmg:0,t:0,go:false,prog:0,flip:0,grace:1.5,hit(dv){if(G.state==='run'&&G.grace<=0)G.dmg=Math.min(100,G.dmg+(dv-4)*LV.dmg)}};
-const gtt=document.getElementById('tt'),gdb=document.getElementById('db'),mtt=document.getElementById('mt'),mss=document.getElementById('ms'),mbtn=document.getElementById('mb');
+const CAMPG=!!window.__CAMP&&!MPG&&!RND,G={state:'run',dmg:0,t:0,go:false,prog:0,flip:0,grace:1.5,hit(dv){if(G.state==='run'&&G.grace<=0)G.dmg=Math.min(100,G.dmg+(dv-4)*LV.dmg)}};
+const gtt=document.getElementById('tt'),gdb=document.getElementById('db'),mtt=document.getElementById('mt'),mss=document.getElementById('ms'),mbtn=document.getElementById('mb'),mst=document.getElementById('mst');
 const fmtT=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-function gmReset(){G.state='run';G.dmg=0;G.t=0;G.go=false;G.prog=0;G.flip=0;G.grace=1.5}
+function gmReset(){mst.innerHTML='';G.res=null;G.state='run';G.dmg=0;G.t=0;G.go=false;G.prog=0;G.flip=0;G.grace=1.5}
 function gmEnd(ok){G.state=ok?'done':'crash';mtt.textContent=ok?'\u{1F3C1} Finished!':'\u{1F4A5} Crashed!';
  mss.textContent=ok?'Time '+fmtT(G.t)+' \u00b7 damage '+Math.round(G.dmg)+'%':'Track '+Math.round(G.prog*100)+'% \u00b7 '+(G.dmg>=100?'car destroyed':'rolled over');
  if(MPG&&ok){mpSend({t:'fin',time:G.t});mss.textContent+=rm.fin==null?' \u00b7 You finished first!':(G.t<rm.fin?' \u00b7 You won!':' \u00b7 Opponent was faster')}
- if(NOPP&&ok)mss.textContent+=' \u00b7 Place '+(1+OPS.filter(o=>o.fin!=null&&o.fin<G.t).length)+' of '+(NOPP+1);mbtn.textContent=ok?'Drive again':'Try again';mnb.textContent=(ok&&!RND&&LVI<4&&!MPG)?'Next level \u25b6':'Menu';msg.style.display='block'}
+ const pl=(NOPP&&ok)?1+OPS.filter(o=>o.fin!=null&&o.fin<G.t).length:0;
+ if(NOPP&&ok)mss.textContent+=' \u00b7 Place '+pl+' of '+(NOPP+1);mbtn.textContent=ok?'Drive again':'Try again';mnb.textContent=(ok&&!RND&&LVI<4&&!MPG)?'Next level \u25b6':'Menu';
+ mst.innerHTML='';mbtn.classList.remove('go');mnb.classList.remove('go');
+ if(CAMPG){ // campaign: 1st = 3 stars, 2nd = 2, 3rd or 4th = 1, 5th or crash = 0; then Play again / Next level
+  const n=!ok?0:pl===1?3:pl===2?2:pl<=4?1:0;
+  if(ok){mst.innerHTML='<i>\u2605</i>'.repeat(n)+'<i class="off">\u2605</i>'.repeat(3-n);G.res={lvl:LVI+1,stars:n,spd:Math.max(0,Math.min(3,window.__AIS|0))};parent.postMessage({bd:'stars',lvl:G.res.lvl,stars:n,spd:G.res.spd},'*')}
+   const unl=Math.max(window.__UNL|0,n>=1?LVI+2:0),nx=ok&&LVI<4&&LVI+2<=unl;
+  mnb.textContent=nx?'Next level \u25b6':'Menu';if(ok&&LVI<4&&!nx)mss.textContent+=' \u00b7 Win a star to unlock level '+(LVI+2);
+  mbtn.textContent='Play again';if(nx)mnb.classList.add('go');else mbtn.classList.add('go')}
+ msg.style.display='block'}
 mbtn.onclick=()=>resetCar();const mnb=document.getElementById('mn'),menuEl=document.getElementById('menu');
-function goTo(sel){parent.postMessage({bd:sel===''?'menu':'go',sel},'*')}
-mnb.onclick=()=>goTo((G.state==='done'&&!RND&&LVI<4&&!MPG)?'L'+(LVI+2):'');
+function goTo(sel){parent.postMessage({bd:sel===''?'menu':'go',sel,res:G.res||null},'*')}
+mnb.onclick=()=>goTo((G.state==='done'&&!RND&&LVI<4&&!MPG&&(!CAMPG||/Next/.test(mnb.textContent)))?'L'+(LVI+2):'');
 document.getElementById('mnu').onclick=()=>goTo('');
 (function(){const lv=document.getElementById('lv');
- LVS.forEach((L,i)=>{const b=document.createElement('button');b.innerHTML='<b>'+(i+1)+'</b> '+L.n+' <span>'+'\u2605'.repeat(i+1)+'\u2606'.repeat(4-i)+'</span>';b.onclick=()=>pick('L'+(i+1));lv.appendChild(b)});
+ LVS.forEach((L,i)=>{const b=document.createElement('button');b.innerHTML='<b>'+(i+1)+'</b> '+L.n+' <span style="color:'+DIFC[i]+'">'+DIFN[i]+'</span>';b.onclick=()=>pick('L'+(i+1));lv.appendChild(b)});
  menuEl.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>pick(b.dataset.s));
  function pick(sel){if(MENU&&sel==='L1'){menuEl.style.display='none';resetCar()}else goTo(sel)}
  if(MENU)menuEl.style.display='flex'})();
@@ -923,6 +955,8 @@ async function aiAsk(snap){AI.busy=1;AI.n=(AI.n||0)+1;const nn=AI.n,m=AI.mode,t0
  catch(e){aiNote('#'+nn+' error - '+e.message,1)}
  AI.busy=0;AI.ck=0}
 // Turbo only: when the road ahead is clear (no rock/car within ~60 m, full effect at ~130 m, and not near the finish) the speed cap rises up to x1.5
+// Fast sits halfway between the old Fast and Turbo: aiT() = how Turbo-like the current AI speed is, aiL(turbo,normal) blends a setting, aiRow picks a table row (Fast = average of the Fast and Turbo rows)
+const aiT=()=>[0,0,.5,1][AI.spd]||0,aiL=(a,b)=>b+(a-b)*aiT(),aiRow=rows=>AI.spd===2?rows[2].map((x,i)=>(x+rows[3][i])/2):rows[AI.spd];
 function turboBoost(i){let d=(RN-1-i)*2;
  for(const q of obs){if(q.ri===undefined){q.ri=near(q.x,q.z);q.on=q.ri>=0&&Math.hypot(q.x-RX[q.ri],q.z-RZ[q.ri])<HW+3}if(q.on&&q.ri>i)d=Math.min(d,(q.ri-i)*2)}
  for(const c of OTH.list){const j=near(c.p[0],c.p[2]);if(j>i)d=Math.min(d,(j-i)*2)}
@@ -938,12 +972,12 @@ function aiFrame(dt){
   for(const q of ob){let mn=99;for(let s=1;s<=n;s++){const j=Math.min(RN-1,i+s),d=Math.hypot(RX[j]+Math.cos(RA[j])*o-q.x,RZ[j]-Math.sin(RA[j])*o-q.z)-q.r-1.35;if(d<mn)mn=d}
    c+=mn<0?500-mn*80:mn<3?(3-mn)*14:0}
   if(c<bc){bc=c;best=o}}
- const SP0=[3,3.8,4.6,7.6][AI.spd];AI.off+=cl(best-AI.off,-SP0*dt,SP0*dt);
+ const SP0=aiRow([[3],[3.8],[4.6],[7.6]])[0];AI.off+=cl(best-AI.off,-SP0*dt,SP0*dt);
  const Ld=cl(6+.8*Math.max(0,fs),7,20),jt=Math.min(RN-1,i+Math.round(Ld/2)),tx=RX[jt]+Math.cos(RA[jt])*AI.off,tz=RZ[jt]-Math.sin(RA[jt])*AI.off,
   al=wrap(Math.atan2(tx-car.x,tz-car.z)-car.h),sl=Math.min(.38,16/Math.max(1,fs*fs));
  let u=cl(Math.atan2(4.8*Math.sin(al),Ld)/sl,-1,1);
  let kx=0;for(let s=1;s<=14;s++){const a=Math.min(RN-1,i+s),b=Math.min(RN-1,i+s+2);kx=Math.max(kx,Math.abs(wrap(RA[b]-RA[a]))/4)}
- const SP=[[1,3.2,3],[1.3,3.8,3.8],[1.6,4.4,4.6],[2.8,10.8,7.6]][AI.spd],vMax=(14-1.6*LVI)*SP[0]*(AI.spd===3?turboBoost(i):1);let vT=Math.min(vMax,Math.sqrt(SP[1]*(AI.spd===3?1-.4*RW[i]:1)/Math.max(kx,.004)))*(1-(AI.spd===3?.15:.3)*Math.abs(u))*(1-cl(Math.abs(Rm[1][0])*1.5,0,.5))*(bc>40?.7:1);vT=cl(vT,4,vMax);
+ const SP=aiRow([[1,3.2,3],[1.3,3.8,3.8],[1.6,4.4,4.6],[2.8,10.8,7.6]]),vMax=(14-1.6*LVI)*SP[0]*(aiT()?aiL(turboBoost(i),1):1);let vT=Math.min(vMax,Math.sqrt(SP[1]*aiL(1-.4*RW[i],1)/Math.max(kx,.004)))*(1-aiL(.15,.3)*Math.abs(u))*(1-cl(Math.abs(Rm[1][0])*1.5,0,.5))*(bc>40?.7:1);vT=cl(vT,4,vMax);
  const e=vT-fs;AI.ig=cl(AI.ig+e*dt*.3,-.2,.7);
  let g=e>-.6?cl(.12+.18*e+AI.ig,0,1):0;if(fs<3)g=Math.min(g,.6);
  let b=(e<-2.2||(e<-1.2&&fs>6))?1:0;if(b)g=0;
@@ -995,17 +1029,17 @@ function oppStep(o,dt){o.t+=dt;const i=near(o.x,o.z);if(i<0)return;
    c+=mn<0?500-mn*80:mn<3?(3-mn)*14:0}
   if(c<bc){bc=c;best=w}}
  if(o.fin!=null)best=(o.k%2?-1:1)*lim*(o.k<2?1:.55);
- o.off+=cl(best-o.off,-(AI.spd===3?7:4)*dt,(AI.spd===3?7:4)*dt);
+ o.off+=cl(best-o.off,-aiL(7,4)*dt,aiL(7,4)*dt);
  const Ld=cl(6+.8*v,7,20),jt=Math.min(RN-1,i+Math.round(Ld/2)),tx=RX[jt]+Math.cos(RA[jt])*o.off,tz=RZ[jt]-Math.sin(RA[jt])*o.off,
   al=wrap(Math.atan2(tx-o.x,tz-o.z)-o.h),sl=Math.min(.38,16/Math.max(1,v*v));
  const u=cl(Math.atan2(4.8*Math.sin(al),Ld)/sl,-1,1);
  let kx=0;for(let s=1;s<=14;s++){const a=Math.min(RN-1,i+s),b=Math.min(RN-1,i+s+2);kx=Math.max(kx,Math.abs(wrap(RA[b]-RA[a]))/4)}
- const gap=(G.prog-o.prog)*RL,boost=1+cl(gap/80,0,.6),SQ=[[1,3.2],[1.3,3.8],[1.6,4.4],[2.8,10.8]][AI.spd],vB=(14-1.6*LVI)*SQ[0]*o.sk*(AI.spd===3?turboBoost(i):1);
- let vT=cl(Math.min(vB*boost,Math.sqrt(Math.min(AI.spd===3?9.5:4.8,SQ[1]*boost*boost)/Math.max(kx,.004)))*(1-(AI.spd===3?.15:.3)*Math.abs(u))*(bc>40?.7:1),4,vB*boost);if(o.fin!=null)vT=i>=RN-4?0:Math.min(vT,8);
+ const gap=(G.prog-o.prog)*RL,boost=1+cl(gap/80,0,.6),SQ=aiRow([[1,3.2],[1.3,3.8],[1.6,4.4],[2.8,10.8]]),vB=(14-1.6*LVI)*SQ[0]*o.sk*(aiT()?aiL(turboBoost(i),1):1);
+ let vT=cl(Math.min(vB*boost,Math.sqrt(Math.min(aiL(9.5,4.8),SQ[1]*boost*boost)/Math.max(kx,.004)))*(1-aiL(.15,.3)*Math.abs(u))*(bc>40?.7:1),4,vB*boost);if(o.fin!=null)vT=i>=RN-4?0:Math.min(vT,8);
  const e=vT-v;o.ig=cl(o.ig+e*dt*.3,-.2,.7);
  let g=e>-.6?cl(.12+.18*e+o.ig,0,1):0,b=(e<-2.2||(e<-1.2&&v>6))?1:0;if(b)g=0;
  const dh=cl((H(o.x+Math.sin(o.h)*2,o.z+Math.cos(o.h)*2)-H(o.x,o.z))/2,-.9,.9);
- o.v=Math.max(o.fin!=null?0:1.5,v+(3.8*(AI.spd===3?1.5:1)*g*(1+cl(dh*1.6,0,.8))-(AI.spd===3?.06:.08)*v-(b?(AI.spd===3?11:8):0)-9.8*dh)*dt);if(o.fin!=null&&i>=RN-4){o.v*=Math.exp(-2.5*dt);if(o.v<.3){o.v=0;o.park=1}}
+ o.v=Math.max(o.fin!=null?0:1.5,v+(3.8*aiL(1.5,1)*g*(1+cl(dh*1.6,0,.8))-aiL(.06,.08)*v-(b?aiL(11,8):0)-9.8*dh)*dt);if(o.fin!=null&&i>=RN-4){o.v*=Math.exp(-2.5*dt);if(o.v<.3){o.v=0;o.park=1}}
  o.st+=(u*sl-o.st)*Math.min(1,dt*7);o.h+=o.v*Math.tan(o.st)/2.4*dt;o.x+=Math.sin(o.h)*o.v*dt;o.z+=Math.cos(o.h)*o.v*dt;
  if(o.fx||o.fz){const sh=Math.sin(o.h),ch=Math.cos(o.h),dx=o.fx/MASS,dz=o.fz/MASS,df=dx*sh+dz*ch;o.v=Math.max(1.5,o.v+df);o.lx+=dx-df*sh;o.lz+=dz-df*ch;o.fx=o.fz=0}
  o.x+=o.lx*dt;o.z+=o.lz*dt;{const dk=Math.exp(-2.5*dt);o.lx*=dk;o.lz*=dk}
