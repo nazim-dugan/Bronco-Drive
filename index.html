@@ -81,7 +81,7 @@ html:not(.wheelmode) #wheel{display:none}html.wheelmode #stick{display:none}
 <canvas id="c"></canvas>
 <div id="hud">0 <small>km/h</small></div><div id="trk"><span id="tt"></span><i><b id="db"></b></i></div>
 <div class="top"><button id="mute" aria-label="Toggle sound">🔊</button><button id="aib">&#129489; You</button><button id="aisb">AI: Slow</button><button id="stb">Steer: Stick</button><button id="view">View: Chase</button><button id="rst">Reset</button><button id="mnu">Menu</button></div>
-<div id="menu"><div class="card"><h2>🛻 Bronco Drive</h2><p>Press Play, choose the AI speed, then race up the levels: win a star to unlock the next one.</p><button id="play">&#9654; Play Campaign</button><div id="pspd" style="display:none;margin:0 0 12px"><div style="color:#9aa4b2;margin-bottom:8px">Race four AI trucks – choose their speed</div><div class="pg"><button data-q="0">&#9654; Slow</button><button data-q="1">&#9654; Medium</button><button data-q="2">&#9654; Fast</button><button data-q="3">&#9654; Turbo</button></div><button id="pback">&#10005; Close</button></div><div id="pstat">AI speed: <b id="pstn"></b><button id="pchg">Change</button><button id="pclose">&#10005; Close</button></div><div id="lv"></div><div class="rnd" id="rpath">Random path: <button data-s="R1">&#9654; Easy</button><button data-s="R2">&#9654; Medium</button><button data-s="R3">&#9654; Hard</button></div><div id="rspd" style="display:none;margin-top:14px"><div id="rsl" style="color:#9aa4b2;margin-bottom:8px"></div><div class="pg"><button data-q="0">&#9654; Slow</button><button data-q="1">&#9654; Medium</button><button data-q="2">&#9654; Fast</button><button data-q="3">&#9654; Turbo</button></div><button id="rclose">&#10005; Close</button></div>
+<div id="menu"><div class="card"><h2>🛻 Bronco Drive</h2><p>Press Play, choose the AI speed, then race up the levels: win a star to unlock the next one.</p><button id="play">&#9654; Play Campaign</button><div id="pspd" style="display:none;margin:0 0 12px"><div style="color:#9aa4b2;margin-bottom:8px">Race four AI trucks – choose their speed</div><div class="pg"><button data-q="0">&#9654; Slow</button><button data-q="1">&#9654; Medium</button><button data-q="2">&#9654; Fast</button><button data-q="3">&#9654; Turbo</button></div><button id="pback">&#10005; Close</button></div><div id="pstat">AI speed: <b id="pstn"></b><button id="pchg">Change</button><button id="pclose">&#10005; Close</button></div><div id="lv"></div><div class="rnd" id="rpath"><span style="flex-basis:100%;text-align:center">Random path:</span><button data-s="R1">&#9654; Easy</button><button data-s="R2">&#9654; Medium</button><button data-s="R3">&#9654; Hard</button></div><div id="rspd" style="display:none;margin-top:14px"><div id="rsl" style="color:#9aa4b2;margin-bottom:8px"></div><div class="pg"><button data-q="0">&#9654; Slow</button><button data-q="1">&#9654; Medium</button><button data-q="2">&#9654; Fast</button><button data-q="3">&#9654; Turbo</button></div><button id="rclose">&#10005; Close</button></div>
 <div class="rnd" id="aim">Driver: <button data-a="">&#129489; You</button><button data-a="auto">&#129302; Auto</button></div>
 <div class="rnd" id="aio">Race vs AI: <button data-o="">Off</button><button data-o="1">1</button><button data-o="2">2</button><button data-o="3">3</button><button data-o="4">4</button></div>
 <div class="rnd" id="acol">Car collisions (2 players, AI race): <button data-c="0">Off</button><button data-c="1">On</button></div>
@@ -459,9 +459,9 @@ const RW=new Float32Array(RN);
 const wetU={value:0},WETC=new THREE.Color(0xb9c8d8);
 (function(){const c=tg.attributes.color,p=tg.attributes.position; // wet ground darkens beside wet road
  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=near(x,z);if(r<0||RW[r]<.02)continue;const d=Math.hypot(x-RX[r],z-RZ[r]);if(d>HW+14)continue;const f=RW[r]*(1-Math.min(1,Math.max(0,(d-HW)/14)))*.32;c.setXYZ(i,c.getX(i)*(1-f),c.getY(i)*(1-f*.8),c.getZ(i)*(1-f*.6))}c.needsUpdate=true})();
-let wetEl=null,wetLb='';
+let wetEl=null,wetLb='',curWet=0;
 function wetHud(dt){wetU.value=performance.now()/1000%1000;if(MENU)return;if(!wetEl){wetEl=document.createElement('div');wetEl.style.cssText='position:fixed;left:12px;top:calc(64px + env(safe-area-inset-top,0px));font:600 13px system-ui,sans-serif;padding:3px 10px;border-radius:12px;color:#fff;background:#0007;pointer-events:none';document.body.appendChild(wetEl)}
- const i=near(car.x,car.z),w=i>=0?RW[i]:0,lb=w<.12?'Road: dry':w<.45?'Road: damp':'Road: wet \u00b7 less grip';dustMat.color.setHex(0xd8ccb8).lerp(WETC,Math.min(1,w*1.6));if(w>.25&&dt&&Math.abs(car.v)>5)for(let k=0;k<4;k++)if(sim.N[k]>0&&Math.random()<dt*Math.abs(car.v)*w*.9){const P=sim.wPos[k],Rm=matQ(sim.q);spawnDust(P[0],P[1],P[2],sim.v[0]*.25-Rm[0][2]*1.2,.5,sim.v[2]*.25-Rm[2][2]*1.2,.45)}
+ const i=near(car.x,car.z),w=i>=0?RW[i]:0,lb=w<.12?'Road: dry':w<.45?'Road: damp':'Road: wet \u00b7 less grip';curWet=w;dustMat.color.setHex(0xd8ccb8).lerp(WETC,Math.min(1,w*1.6));if(w>.25&&dt&&Math.abs(car.v)>5)for(let k=0;k<4;k++)if(sim.N[k]>0&&Math.random()<dt*Math.abs(car.v)*w*.9){const P=sim.wPos[k],Rm=matQ(sim.q);spawnSpray(P[0],P[1],P[2],sim.v[0]*.2-Rm[0][2]*1.5+(Math.random()-.5)*2,1.2+Math.random()*1.6,sim.v[2]*.2-Rm[2][2]*1.5+(Math.random()-.5)*2,.7)}
  if(lb!==wetLb){wetLb=lb;wetEl.textContent=lb;wetEl.style.background=w<.12?'#0007':w<.45?'#2a6fa8b0':'#1a4f9ccc'}}
 (function(){ // dirt road ribbon that follows the terrain, with wheel ruts, grass strip, gravel and soft edges
  const sh=1/(2*(HW+1)),c=document.createElement('canvas'),Z=4;c.width=c.height=256*Z;const x=c.getContext('2d'),dw=256*(1-2*sh);x.scale(Z,Z);
@@ -525,7 +525,7 @@ for(let i=0;i<70;i++){const[x,z]=place(),s=.8+rnd()*1.1,t=new THREE.Group();
  t.add(...mkTree());t.rotation.x=(VR()-.5)*.08;t.rotation.z=(VR()-.5)*.08;
  t.position.set(x,H(x,z),z);t.scale.setScalar(s);t.rotation.y=rnd()*6;S.add(t);obs.push({x,z,r:.35*s,t:H(x,z)+1.8*s})}
 for(let i=0;i<45;i++){const[x,z]=place(),s=.7+rnd()*2,r=mkRock();
- r.scale.set(s,s*(.6+rnd()*.5),s*(.8+rnd()*.4));r.position.set(x,H(x,z)+s*.3,z);r.rotation.y=rnd()*6;r.castShadow=r.receiveShadow=true;S.add(r);obs.push({x,z,r:s*.85,rock:1,t:H(x,z)+s*.9})}
+ r.scale.set(s,s*(.6+rnd()*.5)*.5,s*(.8+rnd()*.4));r.position.set(x,H(x,z)+s*.15,z); /* visual height halved; collider below unchanged */r.rotation.y=rnd()*6;r.castShadow=r.receiveShadow=true;S.add(r);obs.push({x,z,r:s*.85,rock:1,t:H(x,z)+s*.9})}
 // ---- road surface, fences, gates, rocks on the road ----
 (function(){
  const n=RN;
@@ -545,7 +545,7 @@ for(let i=0;i<45;i++){const[x,z]=place(),s=.7+rnd()*2,r=mkRock();
   g.position.set(RX[i],RH[i],RZ[i]);g.rotation.y=RA[i];S.add(g)};
  gate(12,'START','#1f7a3a');gate(RN-10,'FINISH','#b8231c');
  for(let q=0;q<LV.rocks;q++){const i=24+Math.floor(rnd()*(RN-50)),off=((q&1)?1:-1)*(1.5+rnd()*3.6),sz=.9+rnd()*1.1,x=RX[i]+Math.cos(RA[i])*off,z=RZ[i]-Math.sin(RA[i])*off,r=mkRock();
-  r.scale.set(sz,sz*(.6+rnd()*.5),sz*(.8+rnd()*.4));r.position.set(x,H(x,z)+sz*.3,z);r.rotation.y=rnd()*6;r.castShadow=r.receiveShadow=true;S.add(r);obs.push({x,z,r:sz*.85,rock:1,t:H(x,z)+sz*.9})}
+  r.scale.set(sz,sz*(.6+rnd()*.5)*.5,sz*(.8+rnd()*.4));r.position.set(x,H(x,z)+sz*.15,z); /* visual height halved; collider below unchanged */r.rotation.y=rnd()*6;r.castShadow=r.receiveShadow=true;S.add(r);obs.push({x,z,r:sz*.85,rock:1,t:H(x,z)+sz*.9})}
 })();
 // solid fences along both road edges + walls at the start and finish ends
 function fence(P,hg,vel,push){const fi=near(P[0],P[2]);if(fi<0||P[1]>Math.max(hg,RH[fi])+1.7)return;
@@ -601,6 +601,32 @@ function spawnDust(x,y,z,vx,vy,vz,scale=1){
  p.x=x+(Math.random()-0.5)*0.25;p.y=y+0.12;p.z=z+(Math.random()-0.5)*0.25;
  p.vx=vx+(Math.random()-0.5)*1.4;p.vy=vy+0.7+Math.random()*1.1;p.vz=vz+(Math.random()-0.5)*1.4;
  p.s=scale*(0.75+Math.random()*0.6);
+}
+// water spray for wet roads: small bright droplets thrown up and out that arc back down (dust stays for dry ground)
+const MAX_SPRAY=360,sprayMat=new THREE.MeshBasicMaterial({color:0xe3f1ff,transparent:true,opacity:.62,depthWrite:false}),
+ sprayMesh=new THREE.InstancedMesh(new THREE.SphereGeometry(.085,6,5),sprayMat,MAX_SPRAY);
+sprayMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);sprayMesh.frustumCulled=false;S.add(sprayMesh);
+const sprays=Array.from({length:MAX_SPRAY},()=>({life:0,max:1,x:0,y:-999,y0:0,z:0,vx:0,vy:0,vz:0,s:1}));let sprayPtr=0;
+function spawnSpray(x,y,z,vx,vy,vz,scale=1){
+ const p=sprays[sprayPtr];sprayPtr=(sprayPtr+1)%MAX_SPRAY;
+ p.life=p.max=.35+Math.random()*.4;p.x=x+(Math.random()-.5)*.3;p.y0=y;p.y=y+.1;p.z=z+(Math.random()-.5)*.3;
+ p.vx=vx+(Math.random()-.5)*1.2;p.vy=vy+Math.random()*1.4;p.vz=vz+(Math.random()-.5)*1.2;p.s=scale*(.6+Math.random()*.9);
+}
+function updateSpray(dt){
+ for(let i=0;i<MAX_SPRAY;i++){
+  const p=sprays[i];
+  if(p.life>0){
+   p.life-=dt;
+   if(p.life<=0||p.y<p.y0-.05){p.life=0;dummy.position.set(0,-999,0);dummy.scale.setScalar(.001)}
+   else{
+    p.vy-=9.8*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vx*=Math.exp(-.8*dt);p.vz*=Math.exp(-.8*dt);
+    const f=p.life/p.max,sp=Math.hypot(p.vx,p.vy,p.vz);
+    dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(0,0,0);dummy.scale.set(p.s*Math.sqrt(f),p.s*(1+sp*.08)*Math.sqrt(f),p.s*Math.sqrt(f));
+   }
+  }else{dummy.position.set(0,-999,0);dummy.scale.setScalar(.001)}
+  dummy.updateMatrix();sprayMesh.setMatrixAt(i,dummy.matrix);
+ }
+ sprayMesh.instanceMatrix.needsUpdate=true;
 }
 function updateDust(dt){
  for(let i=0;i<MAX_DUST;i++){
@@ -1136,13 +1162,17 @@ function step(dt){wetHud(dt);
     else if(dist>=2.5)lastSkid[k]=Pc.slice();
    }else lastSkid[k]=Pc.slice();
    if(Math.random()<inten*0.85){
-    spawnDust(Pc[0],Pc[1],Pc[2],sim.v[0]*0.25-Rm[0][2]*1.2,0.5+inten*0.9,sim.v[2]*0.25-Rm[2][2]*1.2,0.75+inten*0.75);
+    if(curWet>.25&&Math.random()<Math.min(1,curWet*1.5)){ // wet: droplets thrown up and sideways, with a little mist
+     const n=2+(inten*4|0),sd=(Math.random()<.5?1:-1);
+     for(let q=0;q<n;q++)spawnSpray(Pc[0],Pc[1],Pc[2],sim.v[0]*.3-Rm[0][2]*1.5+ld[0]*sd*(1.5+Math.random()*2.5),1.6+Math.random()*2.2+inten*1.5,sim.v[2]*.3-Rm[2][2]*1.5+ld[2]*sd*(1.5+Math.random()*2.5),.8+inten*.5);
+     if(Math.random()<.25)spawnDust(Pc[0],Pc[1],Pc[2],sim.v[0]*.25-Rm[0][2]*1.2,.4,sim.v[2]*.25-Rm[2][2]*1.2,.4+inten*.3);
+    }else spawnDust(Pc[0],Pc[1],Pc[2],sim.v[0]*0.25-Rm[0][2]*1.2,0.5+inten*0.9,sim.v[2]*0.25-Rm[2][2]*1.2,0.75+inten*0.75);
    }
   }else{
    lastSkid[k]=null;
   }
  }
- updateDust(dt);
+ updateDust(dt);updateSpray(dt);
 
  const up=Rm[1][1],sp=Math.hypot(sim.v[0],sim.v[1],sim.v[2]);
  car.v=fs;car.crash=up<.35;car.x=sim.p[0];car.y=sim.p[1];car.z=sim.p[2];car.h=Math.atan2(Rm[0][2],Rm[2][2]);
