@@ -75,7 +75,7 @@ html:not(.wheelmode) #wheel{display:none}html.wheelmode #stick{display:none}
 #cli{position:fixed;top:calc(86px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#ff9f1c;color:#000;font:700 14px system-ui,sans-serif;padding:6px 14px;border-radius:20px;box-shadow:0 0 16px #ff9f1c;display:none;pointer-events:none;white-space:nowrap;animation:clp .7s infinite alternate}@keyframes clp{to{opacity:.6}}
 #oac{position:fixed;top:calc(98px + env(safe-area-inset-top,0px));left:12px;max-width:62vw;color:#fff;font:13px system-ui,sans-serif;text-shadow:0 1px 3px #000a;display:none;pointer-events:none}
 #grp{width:min(46vw,170px);vertical-align:middle;accent-color:#d1101c}
-#aim button.on,#adr button.on,#avb button.on,#aip button.on,#aio button.on,#acol button.on{background:#4cc3ff;color:#000}
+#aim button.on,#adr button.on,#avb button.on,#afc button.on,#aip button.on,#aio button.on,#acol button.on{background:#4cc3ff;color:#000}
 #aic{position:fixed;top:calc(78px + env(safe-area-inset-top,0px));left:12px;max-width:62vw;color:#fff;font:13px system-ui,sans-serif;text-shadow:0 1px 3px #000a;display:none;pointer-events:none}
 </style></head><body>
 <canvas id="c"></canvas>
@@ -87,6 +87,7 @@ html:not(.wheelmode) #wheel{display:none}html.wheelmode #stick{display:none}
 <div class="rnd" id="acol">Car collisions (2 players, AI race): <button data-c="0">Off</button><button data-c="1">On</button></div>
 <div class="rnd" id="adr">Drivetrain: <button data-d="rwd">RWD</button><button data-d="fwd">FWD</button><button data-d="awd">AWD</button></div>
 <div class="rnd" id="avb">Vibration: <button data-v="1">On</button><button data-v="0">Off</button></div>
+<div class="rnd" id="afc">Road fence: <button data-f="1">On</button><button data-f="0">Off</button></div>
 <div class="rnd" id="agr">Wheel grip: <input type="range" id="grp" min="50" max="150" step="5" value="100" aria-label="Wheel grip"> <span id="grv">100%</span></div>
 <div class="rnd" id="apw">Engine power: <input type="range" id="pwr" min="50" max="150" step="5" value="100" aria-label="Engine power"> <span id="pwv">100%</span></div>
 <div class="rnd"><button id="ctb">📱 Phone controller</button></div>
@@ -112,7 +113,7 @@ function bdAudio(){try{const A=window.AudioContext||window.webkitAudioContext;if
 function bdLaunch(sel,seed,mp,col){const camp=CAMPM&&!mp&&/^L[1-5]$/.test(sel);bdAudio();if(bdFrame)bdFrame.remove();bdFrame=document.createElement('iframe');
  bdFrame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:30;background:#000';bdFrame.setAttribute('allow','autoplay');
  bdFrame.onload=()=>{try{bdFrame.contentWindow.focus()}catch(e){}};
- bdFrame.srcdoc=SRC.replace('<head>','<head><script>window.__SEL="'+sel+'";'+(seed!==undefined?'window.__SEED='+seed+';':'')+(mp?'window.__MP='+mp+';':'')+(AIM?'window.__AI="'+AIM+'";':'')+(DRVM?'window.__DRV="'+DRVM+'";':'')+'window.__GRIP='+GRIPV+';window.__PWR='+PWRV+';window.__VIB="'+VIBV+'";'+'window.__AIS='+AIP+';'+(camp?'window.__AIO="4";window.__CAMP=1;window.__UNL='+unlCount()+';':(AIO?'window.__AIO="'+AIO+'";':''))+((col===undefined?COL:col)?'window.__COL=1;':'')+'<\/script>');
+ bdFrame.srcdoc=SRC.replace('<head>','<head><script>window.__SEL="'+sel+'";'+(seed!==undefined?'window.__SEED='+seed+';':'')+(mp?'window.__MP='+mp+';':'')+(AIM?'window.__AI="'+AIM+'";':'')+(DRVM?'window.__DRV="'+DRVM+'";':'')+'window.__FENCE="'+FENV+'";window.__GRIP='+GRIPV+';window.__PWR='+PWRV+';window.__VIB="'+VIBV+'";'+'window.__AIS='+AIP+';'+(camp?'window.__AIO="4";window.__CAMP=1;window.__UNL='+unlCount()+';':(AIO?'window.__AIO="'+AIO+'";':''))+((col===undefined?COL:col)?'window.__COL=1;':'')+'<\/script>');
  document.body.appendChild(bdFrame);menuEl0.style.display='none'}
 function addStars(r){if(!r)return;const k=(r.spd|0)+':L'+(r.lvl|0),n=Math.max(0,Math.min(3,r.stars|0));if(STARS[k]===undefined||n>STARS[k]){STARS[k]=n;try{localStorage.setItem('bd-stars2',JSON.stringify(STARS))}catch(x){}}}
 addEventListener('message',e=>{const d=e.data;if(!d||!d.bd)return;if(d.res&&bdFrame)addStars(d.res);
@@ -147,6 +148,9 @@ document.querySelectorAll('#adr button').forEach(b=>b.onclick=()=>{DRVM=b.datase
 let VIBV='1';try{VIBV=localStorage.getItem('bd-vib')==='0'?'0':'1'}catch(e){}
 function vbShow(){document.querySelectorAll('#avb button').forEach(b=>b.classList.toggle('on',b.dataset.v===VIBV))}
 document.querySelectorAll('#avb button').forEach(b=>b.onclick=()=>{VIBV=b.dataset.v;try{localStorage.setItem('bd-vib',VIBV)}catch(e){}vbShow();if(VIBV==='1'){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}});vbShow();
+let FENV='1';try{FENV=localStorage.getItem('bd-fence')==='0'?'0':'1'}catch(e){}
+function fcShow(){document.querySelectorAll('#afc button').forEach(b=>b.classList.toggle('on',b.dataset.f===FENV))}
+document.querySelectorAll('#afc button').forEach(b=>b.onclick=()=>{FENV=b.dataset.f;try{localStorage.setItem('bd-fence',FENV)}catch(e){}fcShow()});fcShow();
 let GRIPV=100;try{GRIPV=+localStorage.getItem('bd-grip')||100}catch(e){}
 const grp=document.getElementById('grp'),grv=document.getElementById('grv');grp.value=GRIPV;grv.textContent=GRIPV+'%';
 grp.oninput=()=>{GRIPV=+grp.value;grv.textContent=GRIPV+'%';try{localStorage.setItem('bd-grip',GRIPV)}catch(e){}};
@@ -390,8 +394,8 @@ const RN=RX.length,RL=RS[RN-1],RH=[]; // RH: terrain height along the centre lin
 for(let i=0;i<RN;i++)RH.push(H0(RX[i],RZ[i]));
 const CELL=24,ORG=-264,NC=23,RB=[];
 for(let i=0;i<RN;i++){const k=(((RZ[i]-ORG)/CELL)|0)*NC+(((RX[i]-ORG)/CELL)|0);(RB[k]||(RB[k]=[])).push(i)}
-function near(x,z){const cx=((x-ORG)/CELL)|0,cz=((z-ORG)/CELL)|0;let bi=-1,bd=1e9;
- for(let a=cx-1;a<=cx+1;a++)for(let b=cz-1;b<=cz+1;b++){if(a<0||b<0||a>=NC||b>=NC)continue;const L=RB[b*NC+a];if(!L)continue;
+function near(x,z,r=1){const cx=((x-ORG)/CELL)|0,cz=((z-ORG)/CELL)|0;let bi=-1,bd=1e9;
+ for(let a=cx-r;a<=cx+r;a++)for(let b=cz-r;b<=cz+r;b++){if(a<0||b<0||a>=NC||b>=NC)continue;const L=RB[b*NC+a];if(!L)continue;
   for(let k=0;k<L.length;k++){const j=L[k],dx=x-RX[j],dz=z-RZ[j],d=dx*dx+dz*dz;if(d<bd){bd=d;bi=j}}}
  return bi}
 const roadD=(x,z)=>{const i=near(x,z);return i<0?999:Math.hypot(x-RX[i],z-RZ[i])};
@@ -527,6 +531,7 @@ for(let i=0;i<70;i++){const[x,z]=place(),s=.8+rnd()*1.1,t=new THREE.Group();
 for(let i=0;i<45;i++){const[x,z]=place(),s=.7+rnd()*2,r=mkRock();
  r.scale.set(s,s*(.6+rnd()*.5)*.5,s*(.8+rnd()*.4));r.position.set(x,H(x,z)+s*.15,z); /* visual height halved; collider below unchanged */r.rotation.y=rnd()*6;r.castShadow=r.receiveShadow=true;S.add(r);obs.push({x,z,r:s*.85,rock:1,t:H(x,z)+s*.9})}
 // ---- road surface, fences, gates, rocks on the road ----
+const FENCE=window.__FENCE!=='0'; // Road fence option: off = no posts/rails, car may leave the road up to one road width, with extra drag
 (function(){
  const n=RN;
  const m=Math.floor((n-1)/2),pm=new THREE.InstancedMesh(new THREE.BoxGeometry(.18,1.8,.18),new THREE.MeshStandardMaterial({color:0xf0f0f0,roughness:.8}),(m+1)*2),
@@ -536,7 +541,7 @@ for(let i=0;i<45;i++){const[x,z]=place(),s=.7+rnd()*2,r=mkRock();
   [-1,1].forEach((sd,k)=>{const o=sd*(HW+.15),x=RX[i]+ca*o,z=RZ[i]-sa*o,y=H(x,z);FP[k].push([x,y,z]);d.position.set(x,y+.45,z);d.rotation.set(0,RA[i],0);d.updateMatrix();pm.setMatrixAt(pi++,d.matrix)})}
  for(let k=0;k<2;k++)for(let j=0;j<m;j++){const a=FP[k][j],b=FP[k][j+1],L=Math.hypot(b[0]-a[0],b[2]-a[2]),yaw=Math.atan2(b[0]-a[0],b[2]-a[2]),pit=-Math.atan2(b[1]-a[1],L);
   for(const hh of[.45,.95]){d.position.set((a[0]+b[0])/2,(a[1]+b[1])/2+hh,(a[2]+b[2])/2);d.rotation.set(pit,yaw,0);d.scale.set(1,1,L/4.05);d.updateMatrix();rl.setMatrixAt(ri,d.matrix);rl.setColorAt(ri++,(j&1)?wh:rd)}}
- d.scale.set(1,1,1);pm.count=pi;rl.count=ri;pm.instanceMatrix.needsUpdate=rl.instanceMatrix.needsUpdate=true;rl.instanceColor.needsUpdate=true;S.add(pm,rl);
+ d.scale.set(1,1,1);pm.count=pi;rl.count=ri;pm.instanceMatrix.needsUpdate=rl.instanceMatrix.needsUpdate=true;rl.instanceColor.needsUpdate=true;if(FENCE)S.add(pm,rl);
  const mk=(t,bg)=>{const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,512,96);x.fillStyle='#fff';x.font='bold 64px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(t,256,52);return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)})};
  const gate=(i,t,bg)=>{const g=new THREE.Group(),bm=new THREE.MeshStandardMaterial({color:0x33383f}),w=2*HW+1.8,ca=Math.cos(RA[i]),sa=Math.sin(RA[i]),
    hs=[-1,1].map(sd=>H(RX[i]+ca*sd*w/2,RZ[i]-sa*sd*w/2)-RH[i]),by=Math.max(hs[0],hs[1])+6.2;
@@ -548,11 +553,15 @@ for(let i=0;i<45;i++){const[x,z]=place(),s=.7+rnd()*2,r=mkRock();
   r.scale.set(sz,sz*(.6+rnd()*.5)*.5,sz*(.8+rnd()*.4));r.position.set(x,H(x,z)+sz*.15,z); /* visual height halved; collider below unchanged */r.rotation.y=rnd()*6;r.castShadow=r.receiveShadow=true;S.add(r);obs.push({x,z,r:sz*.85,rock:1,t:H(x,z)+sz*.9})}
 })();
 // solid fences along both road edges + walls at the start and finish ends
-function fence(P,hg,vel,push){const fi=near(P[0],P[2]);if(fi<0||P[1]>Math.max(hg,RH[fi])+1.7)return;
+function fence(P,hg,vel,push){const fi=near(P[0],P[2],FENCE?1:2); // wider search without fence so the outer limit is found up to 3*HW away
+ if(fi<0||P[1]>Math.max(hg,RH[fi])+1.7)return;
  const ca=Math.cos(RA[fi]),sa=Math.sin(RA[fi]),dx=P[0]-RX[fi],dz=P[2]-RZ[fi],lt=dx*ca-dz*sa,al=dx*sa+dz*ca;let nx=0,nz=0,pn=0;
- if(Math.abs(lt)>HW){pn=Math.abs(lt)-HW;nx=-Math.sign(lt)*ca;nz=Math.sign(lt)*sa}
+ const LIM=FENCE?HW:HW*3; // no fence: invisible limit one full road width (2*HW) beyond each edge
+ if(Math.abs(lt)>LIM){pn=Math.abs(lt)-LIM;nx=-Math.sign(lt)*ca;nz=Math.sign(lt)*sa}
  else if(fi===0&&al<0){pn=-al;nx=sa;nz=ca}else if(fi===RN-1&&al>0){pn=al;nx=-sa;nz=-ca}
- if(pn>0){const vp=vel(P),vn=vp[0]*nx+vp[2]*nz,Fn=Math.min(150000,120000*pn+(vn<0?-9000*vn:0));push(P,[nx*Fn,0,nz*Fn])}}
+ if(pn>0){const vp=vel(P),vn=vp[0]*nx+vp[2]*nz,Fn=Math.min(150000,120000*pn+(vn<0?-9000*vn:0));push(P,[nx*Fn,0,nz*Fn])}
+ if(!FENCE&&Math.abs(lt)>HW&&P[1]<hg+.8){const out=Math.min(1,(Math.abs(lt)-HW)/(HW*.6)),vp=vel(P),k=70*(.25+.75*out);push(P,[-vp[0]*k,0,-vp[2]*k])} // off-road drag: grows with distance outside the road edge
+}
 const cl=(a,b,c)=>Math.max(b,Math.min(c,a)),GN=501,GOFF=250,HGd=new Float32Array(GN*GN);
 for(let j=0;j<GN;j++)for(let i=0;i<GN;i++)HGd[j*GN+i]=H(i-GOFF,j-GOFF);
 function HG(x,z){x=cl(x+GOFF,0,GN-1.001);z=cl(z+GOFF,0,GN-1.001);const i=x|0,j=z|0,fx=x-i,fz=z-j,k=j*GN+i;
