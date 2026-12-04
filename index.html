@@ -560,7 +560,7 @@ function fence(P,hg,vel,push){const fi=near(P[0],P[2],FENCE?1:2); // wider searc
  if(Math.abs(lt)>LIM){pn=Math.abs(lt)-LIM;nx=-Math.sign(lt)*ca;nz=Math.sign(lt)*sa}
  else if(fi===0&&al<0){pn=-al;nx=sa;nz=ca}else if(fi===RN-1&&al>0){pn=al;nx=-sa;nz=-ca}
  if(pn>0){const vp=vel(P),vn=vp[0]*nx+vp[2]*nz,Fn=Math.min(150000,120000*pn+(vn<0?-9000*vn:0));push(P,[nx*Fn,0,nz*Fn])}
- if(!FENCE&&Math.abs(lt)>HW&&P[1]<hg+.8){const out=Math.min(1,(Math.abs(lt)-HW)/(HW*.6)),vp=vel(P),k=70*(.25+.75*out);push(P,[-vp[0]*k,0,-vp[2]*k])} // off-road drag: grows with distance outside the road edge
+ if(!FENCE&&Math.abs(lt)>HW&&P[1]<hg+.8){const out=Math.min(1,(Math.abs(lt)-HW)/(HW*.3)),vp=vel(P),k=240*(.5+.5*out);push(P,[-vp[0]*k,0,-vp[2]*k])} // off-road drag: grows with distance outside the road edge
 }
 const cl=(a,b,c)=>Math.max(b,Math.min(c,a)),GN=501,GOFF=250,HGd=new Float32Array(GN*GN);
 for(let j=0;j<GN;j++)for(let i=0;i<GN;i++)HGd[j*GN+i]=H(i-GOFF,j-GOFF);
