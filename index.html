@@ -945,7 +945,7 @@ addEventListener('message',e=>{const c=e.data&&e.data.bdctl;if(!c)return;
 function ctlFrame(){if(!CTL.on)return;if(performance.now()-CTL.at>800){ctlOff(1);return}
  if(AI.mode)aiSet('');wDrag='ctl';sDrag='ctl';wheelDeg=CTL.st*120;stickV=CTL.st;
  // end-of-range feedback: a short buzz on the phone when the steering reaches full lock (re-arms once it comes back inside 85%)
- {const a=Math.abs(CTL.st);if(a>=.97){if(!CTL.lk){CTL.lk=1;if(window.__VIB!=='0'){try{parent.postMessage({bd:'ctl',m:{t:'vib',p:[120]}},'*')}catch(e){}}}}else if(a<.85)CTL.lk=0}
+ {const a=Math.abs(CTL.st);if(a>=.97){if(!CTL.lk){CTL.lk=1;if(window.__VIB!=='0'){try{parent.postMessage({bd:'ctl',m:{t:'vib',p:[120,70,120,70,120]}},'*')}catch(e){}}}}else if(a<.85)CTL.lk=0}
  const g=Math.min(5,Math.max(0,CTL.g)),b=Math.min(5,Math.max(0,CTL.b));keys.gas=g/5;keys.brake=b?BRL[b-1]:0;brkLv=b/5;
  gasEl.classList.toggle('on',g>0);brkPed.classList.toggle('on',b>0)}
 function mpFrame(dt){mpT+=dt;
