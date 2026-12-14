@@ -81,7 +81,7 @@ const retry=ms=>{if(rt)return;rt=setTimeout(()=>{rt=0;connect()},ms)};
 function connect(){if(!peer||peer.destroyed)return;status('Looking for the game...');
  const c=conn=peer.connect('bronco-drive-'+room+'-ctl',{reliable:true});
  c.on('open',()=>status('Connected to the game',1));
- c.on('data',d=>{try{const m=JSON.parse(d);if(m.t==='gear'){$('drvL').textContent=m.s==='R'?'R':'D';$('drv').classList.toggle('rev',m.s==='R')}}catch(x){}});
+ c.on('data',d=>{try{const m=JSON.parse(d);if(m.t==='gear'){$('drvL').textContent=m.s==='R'?'R':'D';$('drv').classList.toggle('rev',m.s==='R')}else if(m.t==='vib'){try{navigator.vibrate&&navigator.vibrate(m.p)}catch(x){}}}catch(x){}});
  c.on('close',()=>{status('Disconnected. Retrying...');retry(1500)});c.on('error',()=>{})}
 $('go').onclick=async()=>{room=$('room').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(!room){$('err').textContent='Type the room name first.';return}
  try{localStorage.setItem('bd-ctl-room',room)}catch(e){}

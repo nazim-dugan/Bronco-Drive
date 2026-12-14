@@ -935,7 +935,7 @@ function onNet(m){
 addEventListener('message',e=>{if(e.data&&e.data.bdnet)onNet(e.data.bdnet)});
 // ---- phone controller input (relayed by the launcher page): steer -1..1 (+ = right), gas/brake level 0-5, gear toggle ----
 const CTL={on:0,st:0,g:0,b:0,at:0};
-function ctlOff(lost){if(!CTL.on)return;CTL.on=0;if(wDrag==='ctl')wDrag=null;if(sDrag==='ctl')sDrag=null;
+function ctlOff(lost){if(!CTL.on)return;CTL.on=0;CTL.lk=0;if(wDrag==='ctl')wDrag=null;if(sDrag==='ctl')sDrag=null;
  keys.gas=0;keys.brake=lost?BRL[3]:0;brkLv=0;gasEl.classList.remove('on');brkPed.classList.remove('on');
  if(lost){mpSay('Phone controller disconnected');setTimeout(()=>{mpSay('');if(!CTL.on)keys.brake=0},2500)}}
 addEventListener('message',e=>{const c=e.data&&e.data.bdctl;if(!c)return;
@@ -944,6 +944,8 @@ addEventListener('message',e=>{const c=e.data&&e.data.bdctl;if(!c)return;
  else if(c.t==='off')ctlOff(1)});
 function ctlFrame(){if(!CTL.on)return;if(performance.now()-CTL.at>800){ctlOff(1);return}
  if(AI.mode)aiSet('');wDrag='ctl';sDrag='ctl';wheelDeg=CTL.st*120;stickV=CTL.st;
+ // end-of-range feedback: a short buzz on the phone when the steering reaches full lock (re-arms once it comes back inside 85%)
+ {const a=Math.abs(CTL.st);if(a>=.97){if(!CTL.lk){CTL.lk=1;if(window.__VIB!=='0'){try{parent.postMessage({bd:'ctl',m:{t:'vib',p:[35]}},'*')}catch(e){}}}}else if(a<.85)CTL.lk=0}
  const g=Math.min(5,Math.max(0,CTL.g)),b=Math.min(5,Math.max(0,CTL.b));keys.gas=g/5;keys.brake=b?BRL[b-1]:0;brkLv=b/5;
  gasEl.classList.toggle('on',g>0);brkPed.classList.toggle('on',b>0)}
 function mpFrame(dt){mpT+=dt;
